@@ -1,5 +1,5 @@
 import express from 'express';
-import defaultRouter from './routers/default.routes.js';
+import campusesRouter from './routers/campuses.route.js';
 
 //configure Express.js app
 const app = express();
@@ -15,7 +15,10 @@ app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use("/campuses", campusesRouter);
+app.use("/locations", campusesRouter);
+
 //routers
-app.use("/", defaultRouter);
+//app.use("/", defaultRouter);
 
 export default app;
